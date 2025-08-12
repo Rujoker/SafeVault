@@ -1,0 +1,130 @@
+@model SafeVault.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center">Create Account</h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="Register" method="post" id="registerForm">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Username" class="form-label">Username</label>
+                        <input asp-for="Username" class="form-control" placeholder="Enter username" maxlength="50" />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                        <div class="form-text">Username can only contain letters, numbers, and underscores</div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="Enter email address" maxlength="100" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" maxlength="100" id="password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                        <div class="form-text">
+                            Password must contain at least:
+                            <ul class="mb-0 mt-1">
+                                <li>8 characters</li>
+                                <li>One uppercase letter</li>
+                                <li>One lowercase letter</li>
+                                <li>One number</li>
+                                <li>One special character (!@#$%^&*?)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm password" maxlength="100" id="confirmPassword" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <div class="form-check">
+                            <input asp-for="AcceptTerms" type="checkbox" class="form-check-input" />
+                            <label asp-for="AcceptTerms" class="form-check-label">
+                                I accept the <a href="#" class="text-decoration-none">terms and conditions</a>
+                            </label>
+                        </div>
+                        <span asp-validation-for="AcceptTerms" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-success">Create Account</button>
+                    </div>
+
+                    @Html.AntiForgeryToken()
+                </form>
+
+                <div class="text-center">
+                    <p>Already have an account? <a asp-action="Login" class="text-decoration-none">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('registerForm');
+    const submitButton = form.querySelector('button[type="submit"]');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    
+    // Password strength indicator
+    function updatePasswordStrength() {
+        const value = password.value;
+        const requirements = [
+            { regex: /.{8,}/, text: '8 characters' },
+            { regex: /[A-Z]/, text: 'uppercase letter' },
+            { regex: /[a-z]/, text: 'lowercase letter' },
+            { regex: /\d/, text: 'number' },
+            { regex: /[!@#$%^&*?]/, text: 'special character' }
+        ];
+        
+        // Visual feedback could be added here
+    }
+    
+    // Password confirmation check
+    function checkPasswordMatch() {
+        if (confirmPassword.value && password.value !== confirmPassword.value) {
+            confirmPassword.setCustomValidity('Passwords do not match');
+        } else {
+            confirmPassword.setCustomValidity('');
+        }
+    }
+    
+    password.addEventListener('input', function() {
+        updatePasswordStrength();
+        checkPasswordMatch();
+    });
+    
+    confirmPassword.addEventListener('input', checkPasswordMatch);
+    
+    form.addEventListener('submit', function(e) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Creating Account...';
+        
+        setTimeout(function() {
+            if (submitButton.disabled) {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Create Account';
+            }
+        }, 10000);
+    });
+});
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

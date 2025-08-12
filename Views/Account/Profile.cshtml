@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "User Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>User Profile</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-sm-3">
+                        <strong>Username:</strong>
+                    </div>
+                    <div class="col-sm-9">
+                        @ViewBag.Username
+                    </div>
+                </div>
+                
+                @if (!string.IsNullOrEmpty(ViewBag.LastLogin as string))
+                {
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <strong>Last Login:</strong>
+                        </div>
+                        <div class="col-sm-9">
+                            @ViewBag.LastLogin
+                        </div>
+                    </div>
+                }
+                
+                <div class="row">
+                    <div class="col-12">
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger">Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

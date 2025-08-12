@@ -1,0 +1,9 @@
+/Users/sergeypchelintsev/RiderProjects/SafeVault/SafeVault/obj/Debug/net8.0/SafeVault.csproj.AssemblyReference.cache
+/Users/sergeypchelintsev/RiderProjects/SafeVault/SafeVault/obj/Debug/net8.0/SafeVault.GeneratedMSBuildEditorConfig.editorconfig
+/Users/sergeypchelintsev/RiderProjects/SafeVault/SafeVault/obj/Debug/net8.0/SafeVault.AssemblyInfoInputs.cache
+/Users/sergeypchelintsev/RiderProjects/SafeVault/SafeVault/obj/Debug/net8.0/SafeVault.AssemblyInfo.cs
+/Users/sergeypchelintsev/RiderProjects/SafeVault/SafeVault/obj/Debug/net8.0/SafeVault.csproj.CoreCompileInputs.cache
+/Users/sergeypchelintsev/RiderProjects/SafeVault/SafeVault/obj/Debug/net8.0/SafeVault.MvcApplicationPartsAssemblyInfo.cs
+/Users/sergeypchelintsev/RiderProjects/SafeVault/SafeVault/obj/Debug/net8.0/SafeVault.MvcApplicationPartsAssemblyInfo.cache
+/Users/sergeypchelintsev/RiderProjects/SafeVault/SafeVault/obj/Debug/net8.0/SafeVault.RazorAssemblyInfo.cache
+/Users/sergeypchelintsev/RiderProjects/SafeVault/SafeVault/obj/Debug/net8.0/SafeVault.RazorAssemblyInfo.cs
